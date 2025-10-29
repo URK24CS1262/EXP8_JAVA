@@ -1,0 +1,61 @@
+import java.util.Scanner;
+class EvenThread extends Thread {
+    private int[] numbers;
+    EvenThread(int[] numbers) {
+        this.numbers = numbers;
+    }
+    public void run() {
+        System.out.println("Even numbers in the array:");
+        for (int n : numbers) {
+            if (n % 2 == 0) {
+                System.out.print(n + " ");
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException e) {
+                    System.out.println(e);
+                }
+            }
+        }
+        System.out.println("\n End of Even Numbers ");
+    }
+}
+class OddThread extends Thread {
+    private int[] numbers;
+
+    OddThread(int[] numbers) {
+        this.numbers = numbers;
+    }
+    public void run() {
+        System.out.println("Odd numbers in the array:");
+        for (int n : numbers) {
+            if (n % 2 != 0) {
+                System.out.print(n + " ");
+                try {
+                    Thread.sleep(2000); 
+                } catch (InterruptedException e) {
+                    System.out.println(e);
+                }
+            }
+        }
+        System.out.println("\n End of Odd Numbers ");
+    }
+}
+public class NumberThreads {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] nums = new int[10];
+
+        System.out.println("Enter 10 numbers:");
+        for (int i = 0; i < 10; i++) {
+            nums[i] = sc.nextInt();
+        }
+
+        EvenThread even = new EvenThread(nums);
+        OddThread odd = new OddThread(nums);
+
+        even.start();
+        odd.start();
+
+        sc.close();
+    }
+}
